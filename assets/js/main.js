@@ -1,6 +1,6 @@
 /* ==========================================================================
    شركة لون الحرف للطباعة — main.js
-   No libraries. Loader, dark mode, scroll-down reveal (data-anim),
+   No libraries. Opening sheet (glass exit), films, dark mode, scroll-down reveal (data-anim),
    count-up numbers, WhatsApp forms, opening hours, menu, gallery, filters.
    Works for Arabic (rtl) and English (ltr) pages.
    ========================================================================== */
@@ -12,7 +12,7 @@
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const EN = root.lang === 'en';
   const RTL = root.dir !== 'ltr';
-  const WA = '966537968681';
+  const WA = '966576724363';
   const TZ = 'Asia/Riyadh';
   const tr = (ar, en) => (EN ? en : ar);
   const store = {
@@ -144,39 +144,221 @@
     });
   };
 
-  /* ---------- loader ---------- */
-  const loader = $('.loader');
-  const bar = loader ? $('.loader__bar', loader) : null;
-  const pct = loader ? $('.loader__pct', loader) : null;
-  const firstVisit = store.get('sessionStorage', 'lh-seen') !== '1';
-  store.set('sessionStorage', 'lh-seen', '1');
-  const t0 = performance.now();
-  const minShow = firstVisit ? 1100 : 350;
-  let shown = 0;
-  const setProgress = v => {
-    shown = Math.max(shown, v);
-    if (bar) bar.style.setProperty('--lp', shown.toFixed(3));
-    if (pct) pct.textContent = Math.round(shown * 100) + '%';
-  };
-  const imgs = $$('img').filter(i => i.loading !== 'lazy');
-  let loadedImgs = imgs.filter(i => i.complete).length;
-  const track = () => setProgress(.15 + .75 * (imgs.length ? loadedImgs / imgs.length : 1));
-  imgs.forEach(i => { if (!i.complete) i.addEventListener('load', () => { loadedImgs++; track(); }, { once: true }); });
-  track();
-  let finished = false;
-  const finish = () => {
-    if (finished) return;
-    finished = true;
-    setProgress(1);
-    const wait = Math.max(0, minShow - (performance.now() - t0));
-    setTimeout(() => {
-      root.classList.add('loaded');
-      setTimeout(() => { root.classList.remove('loading'); if (loader) loader.remove(); }, 650);
-      startReveal();
-    }, wait + 150);
-  };
-  if (document.readyState === 'complete') finish();
-  else { addEventListener('load', finish, { once: true }); setTimeout(finish, 3500); }
+  /* ---------- opening sheet: first visit of a session only (html.intro, set in <head>) ----------
+     The entrance is CSS. Here: the bar follows the page's real loading, then the finished sheet is painted onto a
+     canvas, struck above the logo, cracks run out, and it breaks into shards that fly towards the viewer and fall
+     away, uncovering the page. Every moving part is transform / opacity. */
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let revealed = false;
+  const reveal = () => { if (!revealed) { revealed = true; startReveal(); } };
+  const ld = $('#ld');
+  if (ld && root.classList.contains('intro')) intro(ld);
+  else { if (ld) ld.remove(); reveal(); }
+
+  function intro(ld) {
+    const d = document, NS = 'http://www.w3.org/2000/svg';
+    const READY = 3610, EXIT = 3680, BAR0 = 2640, BAR1 = 3540, LATEST = 9000;
+    const pct = $('.ld-pct', ld), bar = $('.ld-bar i', ld);
+    const glow = $('.ld-glow', ld), a0 = glow.getAnimations ? glow.getAnimations()[0] : null;
+    const t0 = performance.now() - (a0 && a0.currentTime ? +a0.currentTime : 0);   // when the entrance began
+    const now = () => performance.now() - t0;
+    const css = n => getComputedStyle(ld).getPropertyValue(n).trim();
+    // ripples sit on the centres of the four dots
+    $$('.ld-dot', ld).forEach(dot => {
+      const b = dot.getBBox(), c = d.createElementNS(NS, 'circle');
+      c.setAttribute('cx', b.x + b.width / 2); c.setAttribute('cy', b.y + b.height / 2); c.setAttribute('r', b.width / 2);
+      c.setAttribute('class', 'ld-rip ' + [...dot.classList].find(k => /^k\d$/.test(k)));
+      dot.before(c);
+    });
+    // the bar: the entrance's own timing, held back by the page's real loading
+    const imgs = $$('img').filter(i => i.loading !== 'lazy');
+    let got = imgs.filter(i => i.complete).length;
+    imgs.forEach(i => { if (!i.complete) ['load', 'error'].forEach(ev => i.addEventListener(ev, () => { got++; }, { once: true })); });
+    const real = () => document.readyState === 'complete' ? 1 : .2 + .7 * (imgs.length ? got / imgs.length : 1);
+    const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+    let shown = 0, raf = 0, phase = 0;
+    const tick = () => {
+      const t = now();
+      const want = Math.min(ease(Math.min(1, Math.max(0, (t - BAR0) / (BAR1 - BAR0)))), t > LATEST ? 1 : real());
+      shown = Math.max(shown, shown + (want - shown) * .25);
+      if (want - shown < .002) shown = want;
+      bar.style.transform = 'scaleX(' + shown.toFixed(4) + ')';
+      pct.textContent = Math.round(shown * 100) + '%';
+      if (!phase && t >= READY && shown >= 1) { phase = 1; prep(); }
+      if (phase < 2) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+
+    const load = svg => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
+    const NOISE = "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .38 0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>";
+    const clear = (x, c) => { x.fillStyle = c; const s = x.fillStyle; return /^#/.test(s) ? s + '00' : s.replace(/[\d.]+\)$/, '0)'); };
+    const rand = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    // every text run of an element, drawn where the browser laid it out
+    const words = (x, el) => {
+      const w = d.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
+      while ((n = w.nextNode())) {
+        const txt = n.data.trim(); if (!txt) continue;
+        const host = n.parentElement, s = getComputedStyle(host), rg = d.createRange(); rg.selectNodeContents(n);
+        const b = rg.getBoundingClientRect(), rtl = s.direction === 'rtl';
+        x.font = s.fontWeight + ' ' + s.fontSize + ' ' + s.fontFamily;
+        x.letterSpacing = s.letterSpacing === 'normal' ? '0px' : s.letterSpacing;
+        x.direction = rtl ? 'rtl' : 'ltr'; x.textAlign = rtl ? 'right' : 'left'; x.textBaseline = 'alphabetic';
+        const m = x.measureText(txt), y = b.top + m.fontBoundingBoxAscent;
+        if (host.tagName === 'EM') {   // the gold (or silver) words carry their own gradient
+          const g = x.createLinearGradient(b.left, 0, b.right, 0);
+          (css('--metal-t').match(/#[0-9a-f]{6}\s+[\d.]+%/gi) || []).forEach(st => { const p = st.split(/\s+/); g.addColorStop(parseFloat(p[1]) / 100, p[0]); });
+          x.fillStyle = g;
+        } else x.fillStyle = s.color;
+        x.fillText(txt, rtl ? b.right : b.left, y);
+      }
+    };
+    // the finished sheet, painted onto a canvas (device pixels, at most 2x)
+    const snap = () => {
+      const W = innerWidth, H = innerHeight, r = Math.min(2, devicePixelRatio || 1);
+      const cv = d.createElement('canvas'); cv.width = Math.round(W * r); cv.height = Math.round(H * r);
+      const x = cv.getContext('2d'); x.scale(r, r);
+      const mark = $('.ld-mark', ld), word = $('.ld-word', ld), mr = mark.getBoundingClientRect(), wr = word.getBoundingClientRect();
+      const inkN = css('--ink-n'), inkS = css('--ink-s'), ser = new XMLSerializer();
+      const m = mark.cloneNode(true);
+      $$('.ld-ghost,.ld-rip,defs,[clip-path]', m).forEach(e => e.remove());
+      $$('.n,.s', m).forEach(e => e.setAttribute('fill', e.classList.contains('n') ? inkN : inkS));
+      [m, ...$$('*', m)].forEach(e => { e.removeAttribute('class'); e.removeAttribute('style'); });
+      m.setAttribute('width', mr.width); m.setAttribute('height', mr.height); m.setAttribute('xmlns', NS);
+      const sym = d.getElementById('lh-word'), w = word.cloneNode(false);
+      w.innerHTML = sym.innerHTML; w.setAttribute('viewBox', sym.getAttribute('viewBox'));
+      w.removeAttribute('class'); w.removeAttribute('style'); w.setAttribute('width', wr.width); w.setAttribute('height', wr.height); w.setAttribute('xmlns', NS);
+      const ws = ser.serializeToString(w).replace(/var\(--lw-n[^)]*\)/g, inkN).replace(/var\(--lw-s[^)]*\)/g, inkS);
+      return Promise.all([load(ser.serializeToString(m)), load(ws), load(NOISE)]).then(im => {
+        const cx = W / 2, cy = H * .46, rx = W * .75, ry = H * .85;   // the paper: radial-gradient(75% 85% at 50% 46%)
+        x.save(); x.translate(cx, cy); x.scale(1, ry / rx);
+        let g = x.createRadialGradient(0, 0, 0, 0, 0, rx);
+        g.addColorStop(0, css('--paper')); g.addColorStop(.34, css('--paper')); g.addColorStop(1, css('--paper-2'));
+        x.fillStyle = g; x.fillRect(-cx, -cy * rx / ry, W, H * rx / ry); x.restore();
+        x.fillStyle = x.createPattern(im[2], 'repeat'); x.fillRect(0, 0, W, H);
+        const gl = glow.getBoundingClientRect(), gr = gl.width / 2, gx = gl.left + gr, gy = gl.top + gl.height / 2;
+        g = x.createRadialGradient(gx, gy, 0, gx, gy, gr); g.addColorStop(0, css('--glow')); g.addColorStop(1, clear(x, css('--glow')));
+        x.fillStyle = g; x.fillRect(gl.left, gl.top, gl.width, gl.height);
+        $$('.ld-rule i', ld).forEach(e => { const b = e.getBoundingClientRect(); x.fillStyle = getComputedStyle(e).backgroundColor; x.fillRect(b.left, b.top, b.width, b.height); });
+        x.drawImage(im[0], mr.left, mr.top, mr.width, mr.height);
+        x.drawImage(im[1], wr.left, wr.top, wr.width, wr.height);
+        words(x, $('.ld-tag', ld));
+        const bb = $('.ld-bar', ld).getBoundingClientRect();
+        x.fillStyle = getComputedStyle($('.ld-bar', ld)).backgroundColor; x.fillRect(bb.left, bb.top, bb.width, bb.height);
+        g = x.createLinearGradient(bb.right, 0, bb.left, 0);
+        [[0, '--c'], [.3, '--m'], [.58, '--y'], [1, '--ink-s']].forEach(s => g.addColorStop(s[0], css(s[1])));
+        x.fillStyle = g; x.fillRect(bb.left, bb.top, bb.width, bb.height);
+        words(x, pct);
+        words(x, $('.ld-latin', ld));
+        return cv;
+      });
+    };
+    let X = null;   // the exit's parts: cracks, shards and the flash
+    const prepGlass = cv => {
+      const W = innerWidth, H = innerHeight, r = cv.width / W, small = W < 700, rnd = rand(11);
+      const px = W * .5, py = H * (small ? .36 : .42);   // where it is struck: just above the logo's middle
+      const R = Math.hypot(Math.max(px, W - px), Math.max(py, H - py));
+      const N = small ? 11 : 15, RING = [0, .05, .12, .21, .33, .48, .68, .9, 1.4];
+      const A = []; let i, k;
+      for (i = 0; i < N; i++) A.push((i + (rnd() - .5) * .75) / N * Math.PI * 2 - Math.PI / 2);
+      const P = A.map(a => RING.map((f, k) => {
+        if (!k) return [px, py];
+        const j = k === RING.length - 1 ? 1 : 1 + (rnd() - .5) * .26, aa = a + (rnd() - .5) * .1;
+        return [px + Math.cos(aa) * f * R * j, py + Math.sin(aa) * f * R * j];
+      }));
+      const svg = d.createElementNS(NS, 'svg'); svg.setAttribute('class', 'ld-crack'); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      const lines = [];
+      const path = (pts, delay, dur) => {
+        const dd = 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
+        ['w', 'k'].forEach(c => {
+          const e = d.createElementNS(NS, 'path'); e.setAttribute('d', dd); e.setAttribute('class', c); e.setAttribute('pathLength', '1');
+          e.style.strokeDasharray = '1 1'; e.style.strokeDashoffset = '1'; svg.appendChild(e); lines.push([e, delay, dur]);
+        });
+      };
+      for (i = 0; i < N; i++) path(P[i].slice(0, RING.length - 1), rnd() * 40, 170 + rnd() * 90);
+      for (k = 1; k < RING.length - 2; k++) for (i = 0; i < N; i++) if (k < 3 || rnd() < .72) path([P[i][k], P[(i + 1) % N][k]], 90 + k * 34 + rnd() * 30, 70);
+      const box = d.createElement('div'); box.className = 'ld-shards'; box.style.perspectiveOrigin = px + 'px ' + py + 'px';
+      const polys = [];
+      for (i = 0; i < N; i++) {
+        const a = P[i], b = P[(i + 1) % N];
+        for (k = 1; k < RING.length; k++) {
+          if (k === 1) { polys.push([a[0], a[1], b[1]]); continue; }
+          const q = [a[k - 1], a[k], b[k], b[k - 1]];
+          if (k >= 3 && rnd() < .6) { if (rnd() < .5) polys.push([q[0], q[1], q[2]], [q[0], q[2], q[3]]); else polys.push([q[0], q[1], q[3]], [q[1], q[2], q[3]]); }
+          else polys.push(q);
+        }
+      }
+      const edge = css('--edge'), edge2 = css('--edge-2'), shards = [];
+      polys.forEach(pl => {
+        const xs = pl.map(p => p[0]), ys = pl.map(p => p[1]);
+        const bx = Math.max(-2, Math.floor(Math.min(...xs))), by = Math.max(-2, Math.floor(Math.min(...ys)));
+        const bw = Math.min(W + 2, Math.ceil(Math.max(...xs))) - bx, bh = Math.min(H + 2, Math.ceil(Math.max(...ys))) - by;
+        if (bw < 2 || bh < 2) return;
+        const c = d.createElement('canvas'); c.width = Math.ceil(bw * r); c.height = Math.ceil(bh * r);
+        c.style.cssText = 'left:' + bx + 'px;top:' + by + 'px;width:' + bw + 'px;height:' + bh + 'px';
+        const x = c.getContext('2d'); x.scale(r, r); x.translate(-bx, -by);
+        x.beginPath(); pl.forEach((p, j) => x[j ? 'lineTo' : 'moveTo'](p[0], p[1])); x.closePath();
+        x.save(); x.clip(); x.drawImage(cv, 0, 0, W, H);
+        x.lineWidth = 2.2; x.strokeStyle = edge2; x.stroke();   // the cut edge of the glass: a dark line and a light one
+        x.lineWidth = 1.1; x.strokeStyle = edge; x.stroke();
+        x.restore();
+        const gx = xs.reduce((s, v) => s + v, 0) / xs.length, gy = ys.reduce((s, v) => s + v, 0) / ys.length;
+        c.style.transformOrigin = (gx - bx).toFixed(1) + 'px ' + (gy - by).toFixed(1) + 'px';
+        box.appendChild(c);
+        shards.push({ el: c, x: gx, y: gy });
+      });
+      const flash = d.createElement('span'); flash.className = 'ld-flash'; flash.style.left = px + 'px'; flash.style.top = py + 'px';
+      X = { svg, box, flash, lines, shards, px, py, R, small, rnd: rand(29) };
+    };
+    const goGlass = () => {
+      const o = (el, kf, opt) => el.animate(kf, Object.assign({ fill: 'both' }, opt));
+      ld.append(X.svg, X.box, X.flash);
+      const BREAK = 400;
+      // the blow: a flash where it lands and a short shudder
+      o(X.flash, [{ opacity: 0, transform: 'scale(.15)' }, { opacity: 1, transform: 'scale(.7)', offset: .18 }, { opacity: 0, transform: 'scale(1.5)' }], { duration: 520, easing: 'ease-out' });
+      o(ld, [{ transform: 'none' }, { transform: 'translate(-5px,3px)' }, { transform: 'translate(4px,-3px)' }, { transform: 'translate(-2px,2px)' }, { transform: 'translate(1px,-1px)' }, { transform: 'none' }], { duration: 260, fill: 'none' });
+      X.lines.forEach(l => o(l[0], [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: l[2], delay: l[1], easing: 'cubic-bezier(.2,.6,.3,1)' }));
+      // the sheet's own layers give way to the shards in one frame
+      const swap = (el, a, b) => o(el, [{ opacity: a }, { opacity: b }], { duration: 1, delay: BREAK });
+      $$('.ld-door,.ld-center,.ld-seam', ld).forEach(el => swap(el, 1, 0));
+      swap(X.svg, 1, 0); swap(X.box, 0, 1);
+      const rnd = X.rnd, G = X.small ? 1900 : 2600; let last = 0;
+      X.shards.forEach(s => {
+        const dx = s.x - X.px, dy = s.y - X.py, dist = Math.hypot(dx, dy) || 1, ux = dx / dist, uy = dy / dist, near = Math.exp(-dist / (X.R * .35));
+        const sp = (X.small ? 160 : 260) + (X.small ? 520 : 900) * near + rnd() * 160;
+        const vx = ux * sp, vy = uy * sp - (120 + rnd() * 180) * near, vz = 180 + 760 * near + rnd() * 160;
+        const wx = (rnd() - .5) * 520 * (.4 + near), wy = (rnd() - .5) * 520 * (.4 + near), wz = (rnd() - .5) * 200;
+        const dur = 1250 + rnd() * 250, kf = [];
+        for (let i = 0; i <= 14; i++) {
+          const t = i / 14 * dur / 1000;
+          kf.push({ transform: 'translate3d(' + (vx * t).toFixed(1) + 'px,' + (vy * t + G * t * t / 2).toFixed(1) + 'px,' + Math.min(900, vz * t).toFixed(1) + 'px) rotateX(' + (wx * t).toFixed(1) + 'deg) rotateY(' + (wy * t).toFixed(1) + 'deg) rotateZ(' + (wz * t).toFixed(1) + 'deg)' });
+        }
+        const delay = BREAK + dist * .16;
+        last = Math.max(last, delay + dur);
+        o(s.el, kf, { duration: dur, delay, easing: 'linear' });
+      });
+      const first = $('main') && $('main').firstElementChild;   // the page settles as the glass falls away
+      if (first) first.animate([{ transform: 'scale(1.03)' }, { transform: 'none' }], { duration: 1500, delay: BREAK, easing: 'cubic-bezier(.16,1,.3,1)' });
+      return last;
+    };
+    const done = () => { ld.remove(); root.classList.remove('intro', 'intro-out'); reveal(); };
+    let gone = false;
+    const go = () => {
+      if (gone) return;
+      gone = true; phase = 2; cancelAnimationFrame(raf);
+      bar.style.transform = 'none'; pct.textContent = '100%';
+      ld.style.right = 'auto'; ld.style.width = innerWidth + 'px';   // the scrollbar comes back now: the sheet keeps its width
+      root.classList.add('intro-out');
+      if (!X) { done(); return; }
+      const end = goGlass();
+      setTimeout(reveal, 450);
+      setTimeout(done, end + 80);
+    };
+    const prep = () => {
+      const at = () => setTimeout(go, Math.max(0, EXIT - now()));
+      snap().then(prepGlass).then(at, at);   // if painting fails, the sheet simply goes
+    };
+    setTimeout(() => { if (phase < 2) { phase = 1; go(); } }, LATEST + 3000);   // never keep anyone waiting
+  }
 
   /* ---------- header + back to top ---------- */
   const top = $('.top'), totop = $('.totop');
@@ -315,15 +497,17 @@
       + '<p class="lb__cap" aria-live="polite"></p>';
     document.body.appendChild(el);
     const img = $('img', el), cap = $('.lb__cap', el), count = $('.lb__count', el), stage = $('.lb__stage', el);
-    let items = [], i = 0, back = null;
+    let items = [], i = 0, back = null, shut = 0;
     const show = n => {
       i = (n + items.length) % items.length;
       const it = items[i];
       img.src = it.href; img.alt = it.alt; cap.textContent = it.cap; count.textContent = (i + 1) + ' / ' + items.length;
     };
-    const close = () => { el.classList.remove('is-open'); document.body.style.overflow = ''; if (back) back.focus(); };
+    const close = () => { el.classList.remove('is-open'); shut = performance.now(); document.body.style.overflow = $('dialog[open]') ? 'hidden' : ''; if (back) back.focus(); };
     const open = (list, n, from) => {
       items = list; back = from;
+      const host = (from && from.closest('dialog')) || document.body;
+      if (el.parentNode !== host) host.appendChild(el);
       show(n);
       el.classList.add('is-open');
       document.body.style.overflow = 'hidden';
@@ -336,7 +520,7 @@
     document.addEventListener('keydown', e => {
       if (!el.classList.contains('is-open')) return;
       const fwd = RTL ? 'ArrowLeft' : 'ArrowRight', bwd = RTL ? 'ArrowRight' : 'ArrowLeft';
-      if (e.key === 'Escape') close();
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
       else if (e.key === fwd) show(i + 1);
       else if (e.key === bwd) show(i - 1);
       else if (e.key === 'Tab') { const f = $$('button', el); const k = f.indexOf(document.activeElement); e.preventDefault(); f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
@@ -348,18 +532,148 @@
       const dx = e.clientX - sx; sx = null;
       if (Math.abs(dx) > 50) show((dx > 0) === RTL ? i + 1 : i - 1);
     });
-    return { open };
+    return { open, busy: () => el.classList.contains('is-open') || performance.now() - shut < 200 };
   })();
-  $$('[data-gallery]').forEach(g => {
-    g.addEventListener('click', e => {
-      const a = e.target.closest('a[data-lb]');
-      if (!a) return;
-      e.preventDefault();
-      const links = $$('a[data-lb]', g).filter(l => !l.closest('[hidden]'));
-      const list = links.map(l => { const im = $('img', l); return { href: l.getAttribute('href'), alt: im ? im.alt : '', cap: l.dataset.cap || (im ? im.alt : '') }; });
-      lightbox.open(list, Math.max(0, links.indexOf(a)), a);
-    });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-gallery] a[data-lb]');
+    if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const links = $$('a[data-lb]', a.closest('[data-gallery]')).filter(l => !l.closest('[hidden]'));
+    const list = links.map(l => { const im = $('img', l); return { href: l.getAttribute('href'), alt: im ? im.alt : '', cap: l.dataset.cap || (im ? im.alt : '') }; });
+    lightbox.open(list, Math.max(0, links.indexOf(a)), a);
   });
+
+  /* ---------- films: the hero's, and the products' "how it's made" ----------
+     Posters show first; nothing plays for visitors who asked for reduced motion or to save data. Each film comes in a
+     light and a dark version ({t} in its data-* address), like the rest of the site. */
+  const quiet = still || !!(navigator.connection && navigator.connection.saveData);
+  const theme = () => (root.dataset.theme === 'dark' ? 'dark' : 'light');
+  const play = v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  const onLoad = fn => { if (document.readyState === 'complete') setTimeout(fn, 150); else addEventListener('load', () => setTimeout(fn, 150), { once: true }); };
+
+  // the hero: a 24 s seamless loop; on a change of theme or layout a second film takes over at the same moment
+  const heroVid = $('.hero__vid');
+  if (heroVid && !quiet) {
+    const narrow = matchMedia('(max-width:900px)');
+    const pick = () => (narrow.matches ? heroVid.dataset.mobile : heroVid.dataset.desktop).replace('{t}', theme());
+    let vid = heroVid, seen = true, want = '';
+    const show = v => v.addEventListener('playing', () => {
+      v.classList.add('is-on');
+      if (v !== vid) { const old = vid; vid = v; setTimeout(() => old.remove(), 1000); }
+    }, { once: true });
+    const load = () => {
+      const src = pick();
+      if (src === want) return;
+      want = src;
+      if (!vid.getAttribute('src')) { vid.preload = 'auto'; vid.src = src; show(vid); if (seen) play(vid); return; }
+      const nv = vid.cloneNode(false);
+      nv.classList.remove('is-on'); nv.preload = 'auto'; nv.src = src;
+      nv.addEventListener('loadedmetadata', () => { try { nv.currentTime = (vid.currentTime + .25) % (nv.duration || 24); } catch (_) {} }, { once: true });
+      show(nv); vid.after(nv);
+      if (seen) play(nv);
+    };
+    const all = () => $$('.hero__vid');
+    new IntersectionObserver(es => { seen = es[0].isIntersecting; all().forEach(v => { if (seen && v.getAttribute('src')) play(v); else v.pause(); }); }).observe($('.hero'));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) all().forEach(v => v.pause()); else if (seen) all().forEach(v => { if (v.getAttribute('src')) play(v); }); });
+    onLoad(() => {
+      load();
+      new MutationObserver(load).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+      if (narrow.addEventListener) narrow.addEventListener('change', load);
+    });
+  }
+
+  // a product film: loads its theme's version on demand, plays from the top, rests on its last frame (= the poster)
+  const film = v => {
+    const src = () => v.dataset.film.replace('{t}', theme());
+    const prime = () => { const s = src(); if (v.dataset.cur !== s) { v.dataset.cur = s; v.preload = 'auto'; v.src = s; v.classList.remove('is-on'); } };
+    v.addEventListener('playing', () => v.classList.add('is-on'));
+    return {
+      prime,
+      start() { prime(); try { v.currentTime = 0; } catch (_) {} play(v); },
+      stop() { v.classList.remove('is-on'); setTimeout(() => { if (!v.classList.contains('is-on')) v.pause(); }, 360); },
+      retheme() { if (v.dataset.cur && v.dataset.cur !== src()) { v.pause(); v.classList.remove('is-on'); v.removeAttribute('src'); delete v.dataset.cur; v.load(); } }
+    };
+  };
+  const films = [];
+  new MutationObserver(() => films.forEach(f => f.retheme())).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+  // in the cards: with a mouse, it plays while the pointer is on the card; on touch, each time the card comes into view
+  const cardVids = quiet ? [] : $$('.pcard__vid');
+  if (cardVids.length) {
+    const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.__film.prime(); near.unobserve(e.target); } }), { rootMargin: '300px 0px' });
+    const view = new IntersectionObserver(es => es.forEach(e => { const f = e.target.__film; if (e.intersectionRatio >= .6) f.start(); else f.stop(); }), { threshold: [0, .6] });
+    onLoad(() => cardVids.forEach(v => {
+      const f = v.__film = film(v); films.push(f);
+      near.observe(v);
+      const card = v.closest('.pcard');
+      if (mouse) { card.addEventListener('mouseenter', f.start); card.addEventListener('mouseleave', f.stop); }
+      else view.observe(v);
+    }));
+  }
+
+  // the works film (window or product page): plays once when shown; the button plays it again
+  const worksFilm = fig => {
+    const v = $('.wk__vid', fig), f = film(v);
+    films.push(f);
+    v.addEventListener('ended', () => fig.classList.add('is-done'));
+    const run = () => { fig.classList.remove('is-done'); f.start(); };
+    $('.wk__replay', fig).addEventListener('click', run);
+    if (quiet) fig.classList.add('is-done');
+    return { run: () => { if (!quiet) run(); }, stop: () => v.pause() };
+  };
+  $$('.wk-inline .wk__film').forEach(fig => {
+    const w = worksFilm(fig);
+    let shown = false;
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !shown) { shown = true; w.run(); } else if (!e.isIntersecting) { shown = false; w.stop(); } }), { threshold: .5 }).observe(fig);
+  });
+
+  /* ---------- "browse our work": the product's film, then photos of real jobs ---------- */
+  const wk = $('dialog.wk');
+  if (wk && wk.showModal) {
+    const body = $('.wk__body', wk), title = $('#wk-title', wk), panel = $('.wk__panel', wk);
+    let back = null, cur = null, timer = 0;
+    const open = (slug, from) => {
+      const tpl = document.getElementById('wk-' + slug);
+      if (!tpl) return false;
+      clearTimeout(timer); wk.classList.remove('is-closing');
+      title.textContent = tpl.dataset.title;
+      body.replaceChildren(tpl.content.cloneNode(true));
+      $$('[data-wa]', body).forEach(a => { a.href = waUrl(a.dataset.wa); });
+      const fig = $('.wk__film', body);
+      cur = fig ? worksFilm(fig) : null;
+      back = from;
+      if (!wk.open) wk.showModal();
+      panel.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+      if (cur) cur.run();
+      return true;
+    };
+    const close = () => {
+      if (!wk.open || wk.classList.contains('is-closing')) return;
+      wk.classList.add('is-closing');
+      timer = setTimeout(() => wk.close(), still ? 0 : 230);
+    };
+    wk.addEventListener('close', () => {
+      wk.classList.remove('is-closing');
+      if (cur) cur.stop();
+      cur = null; body.replaceChildren();
+      document.body.style.overflow = '';
+      if (back && back.isConnected) back.focus();
+    });
+    document.addEventListener('click', e => {
+      const a = e.target.closest('[data-works]');
+      if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      if (open(a.dataset.works, a)) e.preventDefault();
+    });
+    $('.wk__close', wk).addEventListener('click', close);
+    wk.addEventListener('cancel', e => { e.preventDefault(); if (!lightbox.busy()) close(); });
+    wk.addEventListener('click', e => {
+      if (e.target === wk) { close(); return; }
+      const a = e.target.closest('a[href]');
+      if (a && !a.hasAttribute('data-lb') && a.target !== '_blank') close();   // a link that leaves the window
+    });
+  }
 
   /* ---------- filters ---------- */
   $$('[data-filter-for]').forEach(group => {
