@@ -35,25 +35,32 @@
   img.src = poster();
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
 
-  let loaded = false, ready = false;
-  const load = () => {
-    if (loaded) return; loaded = true;
-    v.preload = 'auto'; v.src = film(); v.load();
-  };
-  v.addEventListener('loadeddata', () => {
+  let loaded = false, ready = false, at = -1, waiting = false;
+  const reveal = () => {
     ready = true; v.classList.add('is-on');
     if (still) { try { v.currentTime = Math.max(0, v.duration - .05); } catch (e) {} return; }
-    // some phones only paint a seeked frame after the film has played once
-    const p = v.play(); if (p && p.then) p.then(() => { v.pause(); seek(true); }).catch(() => seek(true)); else { v.pause(); seek(true); }
-  });
+    if (at >= 0) { try { v.currentTime = at; } catch (e) {} at = -1; } else seek(true);
+  };
+  // iPhones fetch no frames (and paint no seeked frame) until the film has played: start it muted and stop it at once.
+  // With Low Power Mode the start is refused until the visitor touches the page, so the first touch starts it.
+  const wake = () => {
+    const p = v.play();
+    if (!p || !p.then) { v.pause(); reveal(); return; }
+    p.then(() => { v.pause(); reveal(); }).catch(() => {
+      if (v.readyState >= 2) { reveal(); return; }
+      if (waiting) return; waiting = true;
+      const tap = () => { removeEventListener('touchend', tap); removeEventListener('click', tap); waiting = false; if (!ready) wake(); };
+      addEventListener('touchend', tap, { passive: true }); addEventListener('click', tap);
+    });
+  };
+  const start = () => { ready = false; v.classList.remove('is-on'); v.preload = 'auto'; v.src = film(); v.load(); wake(); };
+  const load = () => { if (loaded) return; loaded = true; start(); };
 
   // theme change: same frame, other film
   new MutationObserver(() => {
     img.src = poster();
     if (!loaded) return;
-    const t = v.currentTime; ready = false; v.classList.remove('is-on');
-    v.src = film(); v.load();
-    v.addEventListener('loadeddata', () => { try { v.currentTime = t; } catch (e) {} }, { once: true });
+    at = v.currentTime; start();
   }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
   // load when close
