@@ -1,0 +1,58 @@
+/* Product page: the product film driven by scroll (assets/js/scroll.js). Lag-free: the film is all key frames, so any
+   scroll position shows its frame at once; only transform/opacity animate; nothing runs off screen. */
+.pscroll{--top:76px;--bot:0px;position:relative}
+@media (max-width:760px){.pscroll{--bot:calc(62px + env(safe-area-inset-bottom,0px))}}
+.pscroll__track{height:300vh;height:300svh}
+.pscroll__sticky{position:sticky;top:var(--top);height:calc(100vh - var(--top) - var(--bot));height:calc(100svh - var(--top) - var(--bot));
+  display:flex;align-items:center;overflow:hidden}
+.pscroll__grid{width:100%;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:28px 72px;align-items:center}
+.pscroll__head{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.pscroll__head .eyebrow{margin:0}
+
+/* the stage */
+.pscroll__stage{position:relative;aspect-ratio:4/3;max-height:calc(100svh - var(--top) - var(--bot) - 120px);width:100%;margin-inline:auto;
+  border-radius:22px;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow);isolation:isolate;
+  transform:scale(calc(.94 + .06 * var(--in,0)));transition:transform .2s linear}
+.pscroll__stage img,.pscroll__stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pscroll__stage video{opacity:0;transition:opacity .45s var(--ease)}
+.pscroll__stage video.is-on{opacity:1}
+.pscroll__stage::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(255 255 255 / .06);pointer-events:none}
+.pscroll__bar{position:absolute;inset:auto 18px 16px;height:3px;border-radius:3px;background:rgb(127 140 170 / .22);overflow:hidden;z-index:2}
+.pscroll__bar i{position:absolute;inset:0;background:var(--metal);transform-origin:right center;transform:scaleX(var(--p,0))}
+[dir="ltr"] .pscroll__bar i{transform-origin:left center}
+
+/* the three steps */
+.pscroll__steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:none}
+.pscroll__step{position:relative;padding:18px 22px 18px 0;padding-inline:22px 0;border-inline-start:2px solid var(--line);
+  opacity:.38;transform:translateX(0);transition:opacity .5s var(--ease),border-color .5s var(--ease)}
+.pscroll__step.is-on{opacity:1;border-color:var(--accent)}
+.pscroll__n{display:block;font:500 12.5px/1 var(--f-mono);letter-spacing:.08em;color:var(--accent-ink);margin-bottom:8px}
+.pscroll__step h3{font:700 clamp(19px,1.8vw,24px)/1.35 var(--f-display);margin:0 0 6px;color:var(--fg)}
+.pscroll__step p{margin:0;color:var(--fg-2);font-size:15.5px;line-height:1.7}
+.pscroll__step .btn{margin-top:14px}
+:root[data-theme="dark"] .pscroll__n{color:var(--sand)}
+
+/* phones: the film on top, one step at a time under it */
+@media (max-width:900px){
+  .pscroll__track{height:260vh;height:260svh}
+  .pscroll__grid{grid-template-columns:1fr;gap:18px}
+  .pscroll__head{display:none}
+  .pscroll__stage{border-radius:18px;max-height:none;max-width:min(560px,100%)}
+  .pscroll__steps{position:relative;min-height:196px;max-width:560px;width:100%;margin-inline:auto}
+  .pscroll__step{position:absolute;inset:0 0 auto;border:0;padding:0;text-align:center;opacity:0;transform:translateY(12px);
+    transition:opacity .45s var(--ease),transform .55s var(--ease);pointer-events:none}
+  .pscroll__step.is-on{opacity:1;transform:none;pointer-events:auto}
+  .pscroll__dots{display:flex}
+}
+.pscroll__dots{display:none;justify-content:center;gap:8px;margin-top:-4px}
+.pscroll__dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .4s,transform .4s var(--ease)}
+.pscroll__dots i.is-on{background:var(--accent);transform:scale(1.25)}
+
+/* no scroll-scrubbing for reduced motion, saved data, or before the script runs: a normal section with the last frame */
+.pscroll.is-static .pscroll__track{height:auto}
+.pscroll.is-static .pscroll__sticky{position:static;height:auto;padding-block:var(--sec)}
+.pscroll.is-static .pscroll__stage{transform:none;transition:none}
+.pscroll.is-static .pscroll__step{position:static;opacity:1;transform:none;pointer-events:auto}
+.pscroll.is-static .pscroll__steps{min-height:0}
+.pscroll.is-static .pscroll__bar,.pscroll.is-static .pscroll__dots{display:none}
+@media (max-width:900px){.pscroll.is-static .pscroll__step{text-align:start;border-inline-start:2px solid var(--accent);padding-inline:16px 0}}
