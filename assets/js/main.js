@@ -414,14 +414,18 @@
   paintStatus();
   setInterval(paintStatus, 60000);
 
+  // Arabic-Indic and Persian digits typed on an Arabic keyboard become 0-9
+  const digits = s => s.replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 0x6F0);
+
   /* ---------- quote forms → WhatsApp (window.open runs synchronously) ---------- */
-  $$('form[data-wa-form]').forEach(form => {
+  $$('form[data-wa-form]:not([data-order])').forEach(form => {
     const req = $$('[required]', form);
     req.forEach(f => f.addEventListener('input', () => f.removeAttribute('aria-invalid')));
     form.addEventListener('submit', e => {
       e.preventDefault();
       let first = null;
       req.forEach(f => {
+        if (f.type === 'tel') f.value = digits(f.value);
         const v = f.value.trim();
         const bad = !v || (f.type === 'tel' && !/^[+\d\s()-]{8,}$/.test(v));
         f.setAttribute('aria-invalid', String(bad));
@@ -435,6 +439,101 @@
       if (w) { try { w.opener = null; } catch (_) {} } else { location.href = url; }
       const done = $('.form__done', form); if (done) done.hidden = false;
     });
+  });
+
+  /* ---------- product order form: options as chips, a live "proof" of the order, sent as one WhatsApp message ---------- */
+  $$('form[data-order]').forEach(form => {
+    const sets = $$('.ofs[data-f]', form);
+    const req = $$('[required]', form);
+    const sep = tr('، ', ', ');
+    const value = fs => {
+      if (!$('.ochips', fs)) {   // a box the client types in
+        const box = $('.oin__box', fs), u = $('.oin__unit', fs), v = box ? box.value.trim() : '';
+        return v ? v + (u ? ' ' + u.textContent : '') : '';
+      }
+      return $$('input:checked', fs).map(i => {
+        if (!i.hasAttribute('data-custom')) return i.value;
+        const x = $('.ofs__more .oin__box', fs), t = x ? x.value.trim() : '';
+        return t ? i.value + ': ' + t : i.value;
+      }).join(sep);
+    };
+    const picked = (f, i) => {
+      const src = sets.find(x => x.dataset.f === f);
+      const inp = src && $('input[data-i="' + i + '"]', src);
+      return !!(inp && inp.checked);
+    };
+    const sync = () => sets.forEach(fs => {
+      const row = $('[data-row="' + fs.dataset.f + '"]', form);
+      if (fs.dataset.show) {
+        const [f, i] = fs.dataset.show.split(':');
+        fs.hidden = !picked(f, i);
+        if (row) row.hidden = fs.hidden;
+      }
+      const more = $('.ofs__more', fs);
+      if (more) {
+        const open = !!$('input[data-custom]:checked', fs);
+        if (more.hidden === open) { more.hidden = !open; if (open) $('input', more).focus({ preventScroll: true }); }
+      }
+      const dd = row && $('dd', row);
+      if (dd) { const v = fs.hidden ? '' : value(fs); dd.textContent = v || '—'; dd.toggleAttribute('data-empty', !v); }
+    });
+    form.addEventListener('change', e => {
+      const t = e.target;
+      if (t.type === 'checkbox' && t.checked) {   // "none" clears the other extras, and any extra clears "none"
+        $$('input[type=checkbox]', t.closest('.ofs')).forEach(o => { if (o !== t && (t.hasAttribute('data-none') || o.hasAttribute('data-none'))) o.checked = false; });
+      }
+      sync();
+    });
+    const done = $('.form__done', form), count = $('.obar [data-count]', form);
+    const tally = () => {
+      if (!count) return;
+      const shown = sets.filter(fs => !fs.hidden);
+      count.textContent = shown.filter(fs => value(fs)).length + ' / ' + shown.length;
+    };
+    const showErr = (f, bad) => {
+      f.setAttribute('aria-invalid', String(bad));
+      const err = document.getElementById(f.getAttribute('aria-describedby') || '');
+      if (err) err.hidden = !bad;
+    };
+    form.addEventListener('input', e => {
+      const t = e.target;
+      if (t.getAttribute('aria-invalid') === 'true') showErr(t, false);
+      if (done) done.hidden = true;
+      sync(); tally();
+    });
+    form.addEventListener('change', () => { if (done) done.hidden = true; tally(); });
+    sync(); tally();
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      let first = null;
+      req.forEach(f => {
+        if (f.type === 'tel') f.value = digits(f.value);
+        const v = f.value.trim();
+        const bad = !v || (f.type === 'tel' && !/^[+\d\s()-]{8,}$/.test(v));
+        showErr(f, bad);
+        if (bad && !first) first = f;
+      });
+      if (first) { first.focus(); return; }
+      const lines = [form.dataset.waForm];
+      sets.forEach(fs => { if (fs.hidden) return; const v = value(fs); if (v) lines.push('• ' + fs.dataset.label + ': ' + v); });
+      $$('.ofs--you [data-label]', form).forEach(f => { const v = f.value.trim(); if (v) lines.push('• ' + f.dataset.label + ': ' + v); });
+      lines.push(tr('• صفحة المنتج: ', '• Product page: ') + location.href.split('#')[0]);
+      const url = waUrl(lines.join('\n'));
+      const w = window.open(url, '_blank');
+      if (w) { try { w.opener = null; } catch (_) {} if (done) done.hidden = false; } else { location.href = url; }
+    });
+    // phones: while the form is on screen, a bar keeps the proof's count and the send button in reach
+    const bar = $('.obar', form);
+    if (bar && 'IntersectionObserver' in window) {
+      const peek = $('.obar__peek', bar), osum = $('.osum', form);
+      peek.addEventListener('click', () => osum.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }));
+      new IntersectionObserver(es => {
+        const on = es[0].isIntersecting;
+        root.classList.toggle('in-order', on);
+        bar.setAttribute('aria-hidden', String(!on));
+        $$('button', bar).forEach(b => { b.tabIndex = on ? 0 : -1; });
+      }, { rootMargin: '0px 0px -35% 0px' }).observe($('.oform__fields', form));
+    }
   });
 
   /* ---------- mobile menu ---------- */
@@ -539,7 +638,8 @@
     if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     const links = $$('a[data-lb]', a.closest('[data-gallery]')).filter(l => !l.closest('[hidden]'));
-    const list = links.map(l => { const im = $('img', l); return { href: l.getAttribute('href'), alt: im ? im.alt : '', cap: l.dataset.cap || (im ? im.alt : '') }; });
+    const dark = root.dataset.theme === 'dark';   // a picture with a dark version (data-dark) opens in the current theme
+    const list = links.map(l => { const im = $('img', l); return { href: (dark && l.dataset.dark) || l.getAttribute('href'), alt: im ? im.alt : '', cap: l.dataset.cap || (im ? im.alt : '') }; });
     lightbox.open(list, Math.max(0, links.indexOf(a)), a);
   });
 
@@ -628,6 +728,54 @@
     new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !shown) { shown = true; w.run(); } else if (!e.isIntersecting) { shown = false; w.stop(); } }), { threshold: .5 }).observe(fig);
   });
 
+  // the product page's "how it's made": pinned while the visitor scrolls through it; the scroll drives the film's time
+  // (it has a keyframe every 10 frames, so seeking stays smooth) and lights the step being shown
+  $$('[data-scrub]').forEach(sec => {
+    if (quiet || !('IntersectionObserver' in window)) return;   // stays a still: the finished product and every step
+    const v = $('.scrub__vid', sec), pin = $('.scrub__pin', sec), bar = $('.scrub__bar', sec), steps = $$('.scrub__steps li', sec);
+    sec.classList.add('is-live');
+    let want = 0, on = false, raf = 0, cur = '', ready = false, cur_i = -1;
+    const src = () => v.dataset.film.replace('{t}', theme());
+    const load = () => {
+      const s = src();
+      if (cur === s) return;
+      cur = s; ready = false;
+      v.classList.remove('is-on');
+      v.preload = 'auto'; v.src = s;
+    };
+    v.addEventListener('loadeddata', () => {
+      ready = true;
+      // some mobile browsers only paint a sought frame once the film has played: start it and stop it at once
+      const p = v.play(); if (p && p.then) p.then(() => { v.pause(); seek(); }).catch(() => seek()); else { v.pause(); seek(); }
+      v.classList.add('is-on');
+    });
+    const progress = () => {
+      const r = sec.getBoundingClientRect(), run = sec.offsetHeight - pin.offsetHeight;
+      return run > 0 ? Math.min(1, Math.max(0, -r.top / run)) : 0;
+    };
+    const seek = () => {
+      if (!ready || v.seeking) return;
+      const d = v.duration || 6, t = Math.min(d - .04, want * d);
+      if (Math.abs(v.currentTime - t) > .02) { try { v.currentTime = t; } catch (_) {} }
+    };
+    v.addEventListener('seeked', seek);
+    const frame = () => {
+      raf = 0;
+      want = progress();
+      if (bar) bar.style.setProperty('--p', want.toFixed(4));
+      const i = Math.min(steps.length - 1, Math.floor(want * steps.length));
+      if (i !== cur_i) { cur_i = i; steps.forEach((li, k) => li.classList.toggle('is-on', k === i)); }
+      seek();
+    };
+    const tick = () => { if (on && !raf) raf = requestAnimationFrame(frame); };
+    addEventListener('scroll', tick, { passive: true });
+    addEventListener('resize', tick);
+    new IntersectionObserver(es => { if (es[0].isIntersecting) load(); }, { rootMargin: '900px 0px' }).observe(sec);
+    new IntersectionObserver(es => { on = es[0].isIntersecting; tick(); }).observe(sec);
+    new MutationObserver(() => { if (cur) { cur = ''; load(); } }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    frame();
+  });
+
   /* ---------- "browse our work": the product's film, then photos of real jobs ---------- */
   const wk = $('dialog.wk');
   if (wk && wk.showModal) {
@@ -680,11 +828,17 @@
     const chips = $$('.chip', group);
     const box = document.getElementById(group.dataset.filterFor);
     if (!box) return;
-    const items = $$('[data-cat]', box);
-    chips.forEach(chip => chip.addEventListener('click', () => {
+    const items = $$('[data-cat]', box), groups = $$('[data-cat-group]', box);
+    const apply = chip => {
       const f = chip.dataset.filter;
       chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
       items.forEach(it => { it.hidden = !(f === 'all' || it.dataset.cat.split(' ').includes(f)); });
-    }));
+      groups.forEach(g => { g.hidden = !$$('[data-cat]', g).some(it => !it.hidden); });
+    };
+    chips.forEach(chip => chip.addEventListener('click', () => apply(chip)));
+    // products.html#office (from the home page's group links) opens with that group picked
+    const fromHash = () => { const c = chips.find(x => '#' + x.dataset.filter === location.hash); if (c) apply(c); };
+    fromHash();
+    addEventListener('hashchange', fromHash);
   });
 })();

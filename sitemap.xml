@@ -1,20 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://loonalharf.com/</loc>
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/"/>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/hero/desktop-light.jpg</video:thumbnail_loc><video:title>نماذج من مطبوعات لون الحرف على منصة عرض</video:title><video:description>فيلم قصير ثلاثي الأبعاد يعرض نماذج من مطبوعات مطبعة لون الحرف في الرياض بشعارها: رول أب، كروت شخصية ببصمة ذهبية، علبة هدايا، كيس كرافت، بروشور وستكرات.</video:description><video:content_loc>https://loonalharf.com/assets/video/hero-desktop-light.mp4</video:content_loc><video:duration>24</video:duration><video:publication_date>2026-12-05T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
   </url>
   <url>
     <loc>https://loonalharf.com/products.html</loc>
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/products.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/products.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/products.html"/>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -23,148 +24,315 @@
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-business-cards.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-business-cards.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-business-cards.html"/>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/business-cards/1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/business-cards/2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/business-cards/3.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/business-cards/4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/business-cards/5.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/business-cards/6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/business-cards/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/business-cards/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/business-cards/film-light.jpg</video:thumbnail_loc><video:title>كيف نصنع كروت شخصية في مطبعة لون الحرف</video:title><video:description>ورقة كوشيه فاخرة، ثم طباعة بالألوان الأربعة، ثم بصمة على كل كرت، ثم قص دقيق وتجميع. فيلم قصير ثلاثي الأبعاد يوضح مراحل تنفيذ كروت شخصية في مطبعة لون الحرف بالرياض.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-business-cards-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
   </url>
   <url>
-    <loc>https://loonalharf.com/product-office-stationery.html</loc>
-    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-office-stationery.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-office-stationery.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-office-stationery.html"/>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://loonalharf.com/product-invoices-receipts.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-invoices-receipts.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-invoices-receipts.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-invoices-receipts.html"/>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/office-stationery/1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/office-stationery/2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/office-stationery/3.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/office-stationery/4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/office-stationery/5.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/office-stationery/6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/invoices-receipts/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/invoices-receipts/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/invoices-receipts/film-light.jpg</video:thumbnail_loc><video:title>كيف نصنع فواتير وسندات في مطبعة لون الحرف</video:title><video:description>أوراق بدون كربون بثلاثة ألوان، ثم طباعة الفاتورة بهويتك، ثم ترقيم وتجليد الدفتر، ثم أصل ونسخ جاهزة للاستخدام. فيلم قصير ثلاثي الأبعاد يوضح مراحل تنفيذ فواتير وسندات في مطبعة لون الحرف بالرياض.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-invoices-receipts-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
   </url>
   <url>
-    <loc>https://loonalharf.com/product-brochures-flyers.html</loc>
-    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-brochures-flyers.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-brochures-flyers.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-brochures-flyers.html"/>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://loonalharf.com/product-letterhead.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-letterhead.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-letterhead.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-letterhead.html"/>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/brochures-flyers/1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/brochures-flyers/2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/brochures-flyers/3.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/brochures-flyers/4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/brochures-flyers/5.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/brochures-flyers/6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/letterhead/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/letterhead/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/letterhead/film-light.jpg</video:thumbnail_loc><video:title>كيف نصنع ليترهيد (ورق رسمي) في مطبعة لون الحرف</video:title><video:description>ورق A4 فاخر، ثم طباعة الترويسة والتذييل، ثم تجميع الرزم، ثم ورق رسمي جاهز لمراسلاتك. فيلم قصير ثلاثي الأبعاد يوضح مراحل تنفيذ ليترهيد (ورق رسمي) في مطبعة لون الحرف بالرياض.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-letterhead-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/product-notepads.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-notepads.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-notepads.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-notepads.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/notepads/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/notepads/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/notepads/film-light.jpg</video:thumbnail_loc><video:title>كيف نصنع مذكرة في مطبعة لون الحرف</video:title><video:description>أوراق المذكرة، ثم طباعة الترويسة على كل ورقة، ثم لصق وتجليد من الأعلى، ثم مذكرة جاهزة مع قلمك. فيلم قصير ثلاثي الأبعاد يوضح مراحل تنفيذ مذكرة في مطبعة لون الحرف بالرياض.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-notepads-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/product-folders.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-folders.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-folders.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-folders.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/folders/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/folders/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/folders/film-light.jpg</video:thumbnail_loc><video:title>كيف نصنع فولدرات في مطبعة لون الحرف</video:title><video:description>قص الفولدر من كرتون سميك، ثم طباعة الوجهين، ثم طي الجيب وتثبيته، ثم فولدر ببصمة على الغلاف. فيلم قصير ثلاثي الأبعاد يوضح مراحل تنفيذ فولدرات في مطبعة لون الحرف بالرياض.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-folders-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/product-calendars.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-calendars.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-calendars.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-calendars.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/calendars/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/calendars/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/calendars/film-light.jpg</video:thumbnail_loc><video:title>كيف نصنع تقويم في مطبعة لون الحرف</video:title><video:description>طباعة صفحات الأشهر، ثم ترتيب الصفحات، ثم تجليد بسلك حلزوني، ثم تقويم مكتبي على قاعدته. فيلم قصير ثلاثي الأبعاد يوضح مراحل تنفيذ تقويم في مطبعة لون الحرف بالرياض.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-calendars-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/product-bristol-cards.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-bristol-cards.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-bristol-cards.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-bristol-cards.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/bristol-cards/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/bristol-cards/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/bristol-cards/film-light.jpg</video:thumbnail_loc><video:title>كيف نصنع كروت بروستول في مطبعة لون الحرف</video:title><video:description>كرتون بروستول سميك، ثم طباعة وبصمة ذهبية، ثم قص بالمقاس، ثم كروت جاهزة لطلبات عملائك. فيلم قصير ثلاثي الأبعاد يوضح مراحل تنفيذ كروت بروستول في مطبعة لون الحرف بالرياض.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-bristol-cards-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/product-envelopes.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-envelopes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-envelopes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-envelopes.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/envelopes/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/envelopes/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/envelopes/film-light.jpg</video:thumbnail_loc><video:title>كيف نصنع أظرف في مطبعة لون الحرف</video:title><video:description>قص الظرف من ورق فاخر، ثم طباعة الشعار والبيانات، ثم طي الأطراف ولصقها، ثم ظرف جاهز لمراسلاتك. فيلم قصير ثلاثي الأبعاد يوضح مراحل تنفيذ أظرف في مطبعة لون الحرف بالرياض.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-envelopes-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
   </url>
   <url>
     <loc>https://loonalharf.com/product-packaging-boxes.html</loc>
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-packaging-boxes.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-packaging-boxes.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-packaging-boxes.html"/>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/packaging-boxes/1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/packaging-boxes/2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/packaging-boxes/3.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/packaging-boxes/4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/packaging-boxes/5.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/packaging-boxes/6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/packaging-boxes/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/packaging-boxes/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/packaging-boxes/film-light.jpg</video:thumbnail_loc><video:title>كيف نصنع بوكسات (علب) في مطبعة لون الحرف</video:title><video:description>قص العلبة وتكسيرها، ثم طي الجوانب وتثبيتها، ثم غطاء ببصمة الشعار، ثم علب جاهزة لمنتجك. فيلم قصير ثلاثي الأبعاد يوضح مراحل تنفيذ بوكسات (علب) في مطبعة لون الحرف بالرياض.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-packaging-boxes-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
   </url>
   <url>
     <loc>https://loonalharf.com/product-paper-bags.html</loc>
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-paper-bags.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-paper-bags.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-paper-bags.html"/>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/paper-bags/1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/paper-bags/2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/paper-bags/3.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/paper-bags/4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/paper-bags/5.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/paper-bags/6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/paper-bags/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/paper-bags/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/paper-bags/film-light.jpg</video:thumbnail_loc><video:title>كيف نصنع أكياس في مطبعة لون الحرف</video:title><video:description>قص ورق الكرافت، ثم طي الكيس ولصقه، ثم طباعة الشعار، ثم تركيب المقابض. فيلم قصير ثلاثي الأبعاد يوضح مراحل تنفيذ أكياس في مطبعة لون الحرف بالرياض.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-paper-bags-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/product-paper-cups.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-paper-cups.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-paper-cups.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-paper-cups.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/paper-cups/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/paper-cups/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/paper-cups/film-light.jpg</video:thumbnail_loc><video:title>كيف نصنع أكواب ورقية في مطبعة لون الحرف</video:title><video:description>كوب ورقي أبيض، ثم طباعة التصميم حول الكوب، ثم تركيب الغطاء، ثم أحجام متعددة بنفس الهوية. فيلم قصير ثلاثي الأبعاد يوضح مراحل تنفيذ أكواب ورقية في مطبعة لون الحرف بالرياض.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-paper-cups-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
   </url>
   <url>
     <loc>https://loonalharf.com/product-stickers-labels.html</loc>
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-stickers-labels.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-stickers-labels.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-stickers-labels.html"/>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/stickers-labels/1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/stickers-labels/2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/stickers-labels/3.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/stickers-labels/4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/stickers-labels/5.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/stickers-labels/6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/stickers-labels/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/stickers-labels/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/stickers-labels/film-light.jpg</video:thumbnail_loc><video:title>كيف نصنع ستكر في مطبعة لون الحرف</video:title><video:description>ورق لاصق، ثم طباعة الستكرات، ثم قص حسب الشكل، ثم لصقها على منتجك. فيلم قصير ثلاثي الأبعاد يوضح مراحل تنفيذ ستكر في مطبعة لون الحرف بالرياض.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-stickers-labels-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
   </url>
   <url>
-    <loc>https://loonalharf.com/product-rollups-banners.html</loc>
-    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-rollups-banners.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-rollups-banners.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-rollups-banners.html"/>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://loonalharf.com/product-banners.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-banners.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-banners.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-banners.html"/>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/rollups-banners/1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/rollups-banners/2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/rollups-banners/3.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/rollups-banners/4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/rollups-banners/5.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/rollups-banners/6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/banners/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/banners/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/banners/film-light.jpg</video:thumbnail_loc><video:title>كيف نصنع بنر في مطبعة لون الحرف</video:title><video:description>تجهيز الهيكل، ثم طباعة البنر بدقة عالية، ثم شد البنر وتثبيته، ثم بنر جاهز للعرض. فيلم قصير ثلاثي الأبعاد يوضح مراحل تنفيذ بنر في مطبعة لون الحرف بالرياض.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-banners-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
   </url>
   <url>
-    <loc>https://loonalharf.com/product-invitations.html</loc>
-    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-invitations.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-invitations.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-invitations.html"/>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://loonalharf.com/product-wayfinding-signs.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-wayfinding-signs.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-wayfinding-signs.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-wayfinding-signs.html"/>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/invitations/1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/invitations/2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/invitations/3.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/invitations/4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/invitations/5.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/invitations/6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/wayfinding-signs/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/wayfinding-signs/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/wayfinding-signs/film-light.jpg</video:thumbnail_loc><video:title>كيف نصنع لوحات إرشادية في مطبعة لون الحرف</video:title><video:description>تثبيت العمود، ثم تركيب اللوحات، ثم أسهم وكلمات واضحة، ثم لوحة إرشادية جاهزة. فيلم قصير ثلاثي الأبعاد يوضح مراحل تنفيذ لوحات إرشادية في مطبعة لون الحرف بالرياض.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-wayfinding-signs-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/product-acrylic.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-acrylic.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-acrylic.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-acrylic.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/acrylic/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/acrylic/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/acrylic/film-light.jpg</video:thumbnail_loc><video:title>كيف نصنع أكريليك في مطبعة لون الحرف</video:title><video:description>قاعدة اللوحة، ثم لوح أكريليك شفاف، ثم طباعة التصميم، ثم لوحة استقبال جاهزة. فيلم قصير ثلاثي الأبعاد يوضح مراحل تنفيذ أكريليك في مطبعة لون الحرف بالرياض.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-acrylic-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/product-steel-engraving.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-steel-engraving.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-steel-engraving.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-steel-engraving.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/steel-engraving/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/steel-engraving/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/steel-engraving/film-light.jpg</video:thumbnail_loc><video:title>كيف نصنع حفر ستيل في مطبعة لون الحرف</video:title><video:description>لوح ستانلس ستيل، ثم تثبيت اللوح للحفر، ثم حفر الشعار والنص، ثم لوحة معدنية بلمعة أنيقة. فيلم قصير ثلاثي الأبعاد يوضح مراحل تنفيذ حفر ستيل في مطبعة لون الحرف بالرياض.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-steel-engraving-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/product-stamps.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-stamps.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-stamps.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-stamps.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/stamps/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/stamps/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/stamps/film-light.jpg</video:thumbnail_loc><video:title>كيف نصنع أختام في مطبعة لون الحرف</video:title><video:description>ورق رسمي جاهز للختم، ثم الختم بحبره، ثم ختم واضح على الورق، ثم بصمة دقيقة في كل مرة. فيلم قصير ثلاثي الأبعاد يوضح مراحل تنفيذ أختام في مطبعة لون الحرف بالرياض.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-stamps-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/product-flags.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-flags.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-flags.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-flags.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/flags/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/flags/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/flags/film-light.jpg</video:thumbnail_loc><video:title>كيف نصنع أعلام في مطبعة لون الحرف</video:title><video:description>تثبيت السارية، ثم طباعة العلم، ثم رفع العلم، ثم علم يرفرف بهويتك. فيلم قصير ثلاثي الأبعاد يوضح مراحل تنفيذ أعلام في مطبعة لون الحرف بالرياض.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-flags-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/product-roll-up.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-roll-up.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-roll-up.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-roll-up.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/roll-up/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/roll-up/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/roll-up/film-light.jpg</video:thumbnail_loc><video:title>كيف نصنع رول أب في مطبعة لون الحرف</video:title><video:description>قاعدة الرول أب، ثم سحب البنر لأعلى، ثم طباعة عالية الدقة، ثم رول أب جاهز للمعرض. فيلم قصير ثلاثي الأبعاد يوضح مراحل تنفيذ رول أب في مطبعة لون الحرف بالرياض.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-roll-up-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/product-pop-up.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-pop-up.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-pop-up.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-pop-up.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/pop-up/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/pop-up/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/pop-up/film-light.jpg</video:thumbnail_loc><video:title>كيف نصنع بوب أب في مطبعة لون الحرف</video:title><video:description>هيكل يُطوى ويُحمل، ثم فتح الهيكل، ثم تركيب الألواح المطبوعة، ثم جدار عرض منحني لجناحك. فيلم قصير ثلاثي الأبعاد يوضح مراحل تنفيذ بوب أب في مطبعة لون الحرف بالرياض.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-pop-up-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/product-shop-signs.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-shop-signs.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-shop-signs.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-shop-signs.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/shop-signs/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/shop-signs/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/shop-signs/film-light.jpg</video:thumbnail_loc><video:title>كيف نصنع لوحات محلات وواجهات في مطبعة لون الحرف</video:title><video:description>تثبيت الأعمدة، ثم تركيب اللوحة، ثم حروف الشعار، ثم واجهة تلفت النظر. فيلم قصير ثلاثي الأبعاد يوضح مراحل تنفيذ لوحات محلات وواجهات في مطبعة لون الحرف بالرياض.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-shop-signs-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/product-brochures-flyers.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-brochures-flyers.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-brochures-flyers.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-brochures-flyers.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/brochures-flyers/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/brochures-flyers/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/brochures-flyers/film-light.jpg</video:thumbnail_loc><video:title>كيف نصنع بروشورات في مطبعة لون الحرف</video:title><video:description>ورقة كوشيه، ثم طباعة الوجهين، ثم طي البروشور، ثم بروشور جاهز للتوزيع. فيلم قصير ثلاثي الأبعاد يوضح مراحل تنفيذ بروشورات في مطبعة لون الحرف بالرياض.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-brochures-flyers-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/product-promotional-gifts.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-promotional-gifts.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-promotional-gifts.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-promotional-gifts.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/promotional-gifts/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/promotional-gifts/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/promotional-gifts/film-light.jpg</video:thumbnail_loc><video:title>كيف نصنع هدايا دعائية في مطبعة لون الحرف</video:title><video:description>علبة الهدية، ثم أجندة بشعارك، ثم ميدالية مفاتيح، ثم مجموعة هدايا متكاملة. فيلم قصير ثلاثي الأبعاد يوضح مراحل تنفيذ هدايا دعائية في مطبعة لون الحرف بالرياض.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-promotional-gifts-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
   </url>
   <url>
     <loc>https://loonalharf.com/works.html</loc>
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/works.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/works.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/works.html"/>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <image:image><image:loc>https://loonalharf.com/assets/img/works/1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/works/2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/works/3.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/works/4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/works/5.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/works/6.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/works/7.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/works/8.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/works/9.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/works/10.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/works/11.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/works/12.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/business-cards/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/invoices-receipts/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/letterhead/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/notepads/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/folders/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/calendars/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/bristol-cards/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/envelopes/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/packaging-boxes/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/paper-bags/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/paper-cups/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/stickers-labels/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/banners/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/wayfinding-signs/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/acrylic/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/steel-engraving/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/stamps/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/flags/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/roll-up/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/pop-up/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/shop-signs/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/brochures-flyers/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/promotional-gifts/film-light.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://loonalharf.com/about.html</loc>
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/about.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/about.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/about.html"/>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -173,7 +341,7 @@
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/vision-2030.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/vision-2030.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/vision-2030.html"/>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -182,7 +350,7 @@
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/contact.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/contact.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/contact.html"/>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -191,16 +359,17 @@
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/"/>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/hero/desktop-light.jpg</video:thumbnail_loc><video:title>Samples of Loon Al-Harf print work on a display stand</video:title><video:description>A short 3D film showing samples of Loon Al-Harf's print work in Riyadh, with its logo: a roll-up, gold-foil business cards, a gift box, a kraft bag, a brochure and stickers.</video:description><video:content_loc>https://loonalharf.com/assets/video/hero-desktop-light-en.mp4</video:content_loc><video:duration>24</video:duration><video:publication_date>2026-12-05T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
   </url>
   <url>
     <loc>https://loonalharf.com/en/products.html</loc>
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/products.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/products.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/products.html"/>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -209,148 +378,315 @@
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-business-cards.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-business-cards.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-business-cards.html"/>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/business-cards/1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/business-cards/2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/business-cards/3.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/business-cards/4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/business-cards/5.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/business-cards/6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/business-cards/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/business-cards/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/business-cards/film-light.jpg</video:thumbnail_loc><video:title>How we make Business Cards at Loon Al-Harf Printing</video:title><video:description>A sheet of premium stock, then Four-colour printing, then A foil stamp on every card, then A clean cut, then stacking. A short 3D film of each step of Business Cards at Loon Al-Harf Printing, Riyadh.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-business-cards-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
   </url>
   <url>
-    <loc>https://loonalharf.com/en/product-office-stationery.html</loc>
-    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-office-stationery.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-office-stationery.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-office-stationery.html"/>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://loonalharf.com/en/product-invoices-receipts.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-invoices-receipts.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-invoices-receipts.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-invoices-receipts.html"/>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/office-stationery/1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/office-stationery/2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/office-stationery/3.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/office-stationery/4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/office-stationery/5.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/office-stationery/6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/invoices-receipts/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/invoices-receipts/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/invoices-receipts/film-light.jpg</video:thumbnail_loc><video:title>How we make Invoices &amp; Receipts at Loon Al-Harf Printing</video:title><video:description>Carbonless sheets in three colours, then Your invoice printed in your identity, then Numbering and binding, then Original and copies, ready to use. A short 3D film of each step of Invoices &amp; Receipts at Loon Al-Harf Printing, Riyadh.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-invoices-receipts-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
   </url>
   <url>
-    <loc>https://loonalharf.com/en/product-brochures-flyers.html</loc>
-    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-brochures-flyers.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-brochures-flyers.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-brochures-flyers.html"/>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://loonalharf.com/en/product-letterhead.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-letterhead.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-letterhead.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-letterhead.html"/>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/brochures-flyers/1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/brochures-flyers/2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/brochures-flyers/3.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/brochures-flyers/4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/brochures-flyers/5.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/brochures-flyers/6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/letterhead/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/letterhead/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/letterhead/film-light.jpg</video:thumbnail_loc><video:title>How we make Letterhead at Loon Al-Harf Printing</video:title><video:description>Premium A4 paper, then Header and footer printed, then Sheets gathered into reams, then Letterhead ready for your letters. A short 3D film of each step of Letterhead at Loon Al-Harf Printing, Riyadh.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-letterhead-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/en/product-notepads.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-notepads.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-notepads.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-notepads.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/notepads/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/notepads/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/notepads/film-light.jpg</video:thumbnail_loc><video:title>How we make Notepads at Loon Al-Harf Printing</video:title><video:description>The notepad sheets, then A header printed on every sheet, then Glued and bound at the top, then A notepad ready for your pen. A short 3D film of each step of Notepads at Loon Al-Harf Printing, Riyadh.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-notepads-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/en/product-folders.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-folders.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-folders.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-folders.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/folders/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/folders/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/folders/film-light.jpg</video:thumbnail_loc><video:title>How we make Presentation Folders at Loon Al-Harf Printing</video:title><video:description>The folder cut from thick board, then Both sides printed, then The pocket folded and fixed, then A folder with a foil-stamped cover. A short 3D film of each step of Presentation Folders at Loon Al-Harf Printing, Riyadh.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-folders-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/en/product-calendars.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-calendars.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-calendars.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-calendars.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/calendars/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/calendars/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/calendars/film-light.jpg</video:thumbnail_loc><video:title>How we make Calendars at Loon Al-Harf Printing</video:title><video:description>The months printed, then The pages put in order, then Spiral binding, then A desk calendar on its stand. A short 3D film of each step of Calendars at Loon Al-Harf Printing, Riyadh.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-calendars-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/en/product-bristol-cards.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-bristol-cards.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-bristol-cards.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-bristol-cards.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/bristol-cards/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/bristol-cards/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/bristol-cards/film-light.jpg</video:thumbnail_loc><video:title>How we make Bristol Cards at Loon Al-Harf Printing</video:title><video:description>Thick bristol board, then Printing and gold foil, then Cut to size, then Cards ready for your orders. A short 3D film of each step of Bristol Cards at Loon Al-Harf Printing, Riyadh.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-bristol-cards-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/en/product-envelopes.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-envelopes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-envelopes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-envelopes.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/envelopes/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/envelopes/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/envelopes/film-light.jpg</video:thumbnail_loc><video:title>How we make Envelopes at Loon Al-Harf Printing</video:title><video:description>The envelope cut from fine paper, then Logo and details printed, then Flaps folded and glued, then An envelope ready for your letters. A short 3D film of each step of Envelopes at Loon Al-Harf Printing, Riyadh.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-envelopes-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
   </url>
   <url>
     <loc>https://loonalharf.com/en/product-packaging-boxes.html</loc>
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-packaging-boxes.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-packaging-boxes.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-packaging-boxes.html"/>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/packaging-boxes/1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/packaging-boxes/2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/packaging-boxes/3.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/packaging-boxes/4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/packaging-boxes/5.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/packaging-boxes/6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/packaging-boxes/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/packaging-boxes/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/packaging-boxes/film-light.jpg</video:thumbnail_loc><video:title>How we make Custom Boxes at Loon Al-Harf Printing</video:title><video:description>The box die-cut and creased, then Sides folded and fixed, then A lid with your foil logo, then Boxes ready for your product. A short 3D film of each step of Custom Boxes at Loon Al-Harf Printing, Riyadh.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-packaging-boxes-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
   </url>
   <url>
     <loc>https://loonalharf.com/en/product-paper-bags.html</loc>
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-paper-bags.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-paper-bags.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-paper-bags.html"/>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/paper-bags/1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/paper-bags/2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/paper-bags/3.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/paper-bags/4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/paper-bags/5.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/paper-bags/6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/paper-bags/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/paper-bags/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/paper-bags/film-light.jpg</video:thumbnail_loc><video:title>How we make Bags at Loon Al-Harf Printing</video:title><video:description>Kraft paper cut, then The bag folded and glued, then Your logo printed, then Handles fitted. A short 3D film of each step of Bags at Loon Al-Harf Printing, Riyadh.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-paper-bags-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/en/product-paper-cups.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-paper-cups.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-paper-cups.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-paper-cups.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/paper-cups/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/paper-cups/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/paper-cups/film-light.jpg</video:thumbnail_loc><video:title>How we make Paper Cups at Loon Al-Harf Printing</video:title><video:description>A plain paper cup, then Your design printed all around, then The lid fitted, then Several sizes, one identity. A short 3D film of each step of Paper Cups at Loon Al-Harf Printing, Riyadh.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-paper-cups-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
   </url>
   <url>
     <loc>https://loonalharf.com/en/product-stickers-labels.html</loc>
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-stickers-labels.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-stickers-labels.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-stickers-labels.html"/>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/stickers-labels/1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/stickers-labels/2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/stickers-labels/3.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/stickers-labels/4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/stickers-labels/5.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/stickers-labels/6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/stickers-labels/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/stickers-labels/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/stickers-labels/film-light.jpg</video:thumbnail_loc><video:title>How we make Stickers at Loon Al-Harf Printing</video:title><video:description>Adhesive paper, then The stickers printed, then Cut to shape, then Applied to your product. A short 3D film of each step of Stickers at Loon Al-Harf Printing, Riyadh.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-stickers-labels-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
   </url>
   <url>
-    <loc>https://loonalharf.com/en/product-rollups-banners.html</loc>
-    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-rollups-banners.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-rollups-banners.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-rollups-banners.html"/>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://loonalharf.com/en/product-banners.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-banners.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-banners.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-banners.html"/>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/rollups-banners/1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/rollups-banners/2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/rollups-banners/3.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/rollups-banners/4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/rollups-banners/5.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/rollups-banners/6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/banners/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/banners/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/banners/film-light.jpg</video:thumbnail_loc><video:title>How we make Banners at Loon Al-Harf Printing</video:title><video:description>The frame set up, then The banner printed in high resolution, then Stretched and fixed, then A banner ready to be seen. A short 3D film of each step of Banners at Loon Al-Harf Printing, Riyadh.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-banners-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
   </url>
   <url>
-    <loc>https://loonalharf.com/en/product-invitations.html</loc>
-    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-invitations.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-invitations.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-invitations.html"/>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://loonalharf.com/en/product-wayfinding-signs.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-wayfinding-signs.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-wayfinding-signs.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-wayfinding-signs.html"/>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/invitations/1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/invitations/2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/invitations/3.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/invitations/4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/invitations/5.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/products/invitations/6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/wayfinding-signs/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/wayfinding-signs/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/wayfinding-signs/film-light.jpg</video:thumbnail_loc><video:title>How we make Wayfinding Signs at Loon Al-Harf Printing</video:title><video:description>The post set in place, then The signs fitted, then Clear arrows and words, then A wayfinding sign, ready. A short 3D film of each step of Wayfinding Signs at Loon Al-Harf Printing, Riyadh.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-wayfinding-signs-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/en/product-acrylic.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-acrylic.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-acrylic.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-acrylic.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/acrylic/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/acrylic/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/acrylic/film-light.jpg</video:thumbnail_loc><video:title>How we make Acrylic at Loon Al-Harf Printing</video:title><video:description>The sign's base, then A clear acrylic panel, then Your design printed, then A reception sign, ready. A short 3D film of each step of Acrylic at Loon Al-Harf Printing, Riyadh.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-acrylic-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/en/product-steel-engraving.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-steel-engraving.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-steel-engraving.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-steel-engraving.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/steel-engraving/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/steel-engraving/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/steel-engraving/film-light.jpg</video:thumbnail_loc><video:title>How we make Steel Engraving at Loon Al-Harf Printing</video:title><video:description>A stainless steel plate, then The plate set for engraving, then Logo and text engraved, then A metal plate with an elegant sheen. A short 3D film of each step of Steel Engraving at Loon Al-Harf Printing, Riyadh.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-steel-engraving-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/en/product-stamps.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-stamps.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-stamps.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-stamps.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/stamps/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/stamps/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/stamps/film-light.jpg</video:thumbnail_loc><video:title>How we make Stamps at Loon Al-Harf Printing</video:title><video:description>Letterhead ready to stamp, then The inked stamp, then A crisp impression on paper, then A precise mark every time. A short 3D film of each step of Stamps at Loon Al-Harf Printing, Riyadh.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-stamps-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/en/product-flags.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-flags.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-flags.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-flags.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/flags/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/flags/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/flags/film-light.jpg</video:thumbnail_loc><video:title>How we make Flags at Loon Al-Harf Printing</video:title><video:description>The pole set up, then The flag printed, then The flag raised, then Your identity, flying. A short 3D film of each step of Flags at Loon Al-Harf Printing, Riyadh.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-flags-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/en/product-roll-up.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-roll-up.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-roll-up.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-roll-up.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/roll-up/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/roll-up/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/roll-up/film-light.jpg</video:thumbnail_loc><video:title>How we make Roll-ups at Loon Al-Harf Printing</video:title><video:description>The roll-up base, then The banner pulled up, then High-resolution print, then A roll-up ready for the show. A short 3D film of each step of Roll-ups at Loon Al-Harf Printing, Riyadh.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-roll-up-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/en/product-pop-up.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-pop-up.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-pop-up.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-pop-up.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/pop-up/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/pop-up/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/pop-up/film-light.jpg</video:thumbnail_loc><video:title>How we make Pop-up Displays at Loon Al-Harf Printing</video:title><video:description>A frame that folds to carry, then The frame opened, then Printed panels fitted, then A curved wall for your stand. A short 3D film of each step of Pop-up Displays at Loon Al-Harf Printing, Riyadh.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-pop-up-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/en/product-shop-signs.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-shop-signs.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-shop-signs.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-shop-signs.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/shop-signs/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/shop-signs/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/shop-signs/film-light.jpg</video:thumbnail_loc><video:title>How we make Shop Signs &amp; Facades at Loon Al-Harf Printing</video:title><video:description>The posts set, then The panel mounted, then Your logo's letters, then A facade that turns heads. A short 3D film of each step of Shop Signs &amp; Facades at Loon Al-Harf Printing, Riyadh.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-shop-signs-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/en/product-brochures-flyers.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-brochures-flyers.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-brochures-flyers.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-brochures-flyers.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/brochures-flyers/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/brochures-flyers/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/brochures-flyers/film-light.jpg</video:thumbnail_loc><video:title>How we make Brochures &amp; Flyers at Loon Al-Harf Printing</video:title><video:description>A sheet of coated paper, then Both sides printed, then The brochure folded, then A brochure ready to hand out. A short 3D film of each step of Brochures &amp; Flyers at Loon Al-Harf Printing, Riyadh.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-brochures-flyers-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
+  </url>
+  <url>
+    <loc>https://loonalharf.com/en/product-promotional-gifts.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/product-promotional-gifts.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/product-promotional-gifts.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/product-promotional-gifts.html"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/promotional-gifts/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/promotional-gifts/film-dark.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://loonalharf.com/assets/img/products/promotional-gifts/film-light.jpg</video:thumbnail_loc><video:title>How we make Promotional Gifts at Loon Al-Harf Printing</video:title><video:description>The gift box, then A planner with your logo, then A key ring, then A complete gift set. A short 3D film of each step of Promotional Gifts at Loon Al-Harf Printing, Riyadh.</video:description><video:content_loc>https://loonalharf.com/assets/video/film-promotional-gifts-light.mp4</video:content_loc><video:duration>6</video:duration><video:publication_date>2026-12-16T09:00:00+03:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>
   </url>
   <url>
     <loc>https://loonalharf.com/en/works.html</loc>
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/works.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/works.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/works.html"/>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <image:image><image:loc>https://loonalharf.com/assets/img/works/1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/works/2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/works/3.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/works/4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/works/5.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/works/6.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/works/7.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/works/8.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/works/9.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/works/10.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/works/11.jpg</image:loc></image:image>
-    <image:image><image:loc>https://loonalharf.com/assets/img/works/12.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/business-cards/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/invoices-receipts/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/letterhead/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/notepads/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/folders/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/calendars/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/bristol-cards/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/envelopes/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/packaging-boxes/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/paper-bags/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/paper-cups/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/stickers-labels/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/banners/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/wayfinding-signs/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/acrylic/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/steel-engraving/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/stamps/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/flags/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/roll-up/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/pop-up/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/shop-signs/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/brochures-flyers/film-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://loonalharf.com/assets/img/products/promotional-gifts/film-light.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://loonalharf.com/en/about.html</loc>
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/about.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/about.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/about.html"/>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -359,7 +695,7 @@
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/vision-2030.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/vision-2030.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/vision-2030.html"/>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -368,7 +704,7 @@
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://loonalharf.com/contact.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://loonalharf.com/en/contact.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://loonalharf.com/contact.html"/>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
