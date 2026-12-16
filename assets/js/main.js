@@ -238,7 +238,15 @@
         const gl = glow.getBoundingClientRect(), gr = gl.width / 2, gx = gl.left + gr, gy = gl.top + gl.height / 2;
         g = x.createRadialGradient(gx, gy, 0, gx, gy, gr); g.addColorStop(0, css('--glow')); g.addColorStop(1, clear(x, css('--glow')));
         x.fillStyle = g; x.fillRect(gl.left, gl.top, gl.width, gl.height);
-        $$('.ld-rule i', ld).forEach(e => { const b = e.getBoundingClientRect(); x.fillStyle = getComputedStyle(e).backgroundColor; x.fillRect(b.left, b.top, b.width, b.height); });
+        ['o', 'i'].forEach(k => {   // the two frames, rounded: each is drawn half on each door, one rectangle on the sheet
+          const els = $$('.ld-rule.' + k, ld), rs = els.map(e => e.getBoundingClientRect());
+          if (!rs.length) return;
+          const st = getComputedStyle(els[0], '::before'), l = Math.min(...rs.map(r => r.left)), r = Math.max(...rs.map(r => r.right));
+          const rr = Math.max(parseFloat(st.borderTopLeftRadius) || 0, parseFloat(st.borderTopRightRadius) || 0);
+          x.strokeStyle = st.borderTopColor; x.lineWidth = 1; x.beginPath();
+          if (x.roundRect) x.roundRect(l + .5, rs[0].top + .5, r - l - 1, rs[0].height - 1, rr); else x.rect(l + .5, rs[0].top + .5, r - l - 1, rs[0].height - 1);
+          x.stroke();
+        });
         x.drawImage(im[0], mr.left, mr.top, mr.width, mr.height);
         x.drawImage(im[1], wr.left, wr.top, wr.width, wr.height);
         words(x, $('.ld-tag', ld));
