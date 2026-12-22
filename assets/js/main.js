@@ -470,8 +470,10 @@
       const inp = src && $('input[data-i="' + i + '"]', src);
       return !!(inp && inp.checked);
     };
-    const sync = () => sets.forEach(fs => {
-      const row = $('[data-row="' + fs.dataset.f + '"]', form);
+    // the numbers follow what is on screen: a hidden field leaves no gap
+    const number = () => $$('.ofs', form).filter(fs => !fs.hidden).forEach((fs, k) => { const n = $('.ofs__n', fs); if (n) n.textContent = String(k + 1).padStart(2, '0'); });
+    const sync = () => { sets.forEach(fs => {
+      const row =$('[data-row="' + fs.dataset.f + '"]', form);
       if (fs.dataset.show) {
         const [f, i] = fs.dataset.show.split(':');
         fs.hidden = !picked(f, i);
@@ -484,7 +486,7 @@
       }
       const dd = row && $('dd', row);
       if (dd) { const v = fs.hidden ? '' : value(fs); dd.textContent = v || '—'; dd.toggleAttribute('data-empty', !v); }
-    });
+    }); number(); };
     form.addEventListener('change', e => {
       const t = e.target;
       if (t.type === 'checkbox' && t.checked) {   // "none" clears the other extras, and any extra clears "none"
@@ -713,8 +715,8 @@
     const view = new IntersectionObserver(es => es.forEach(e => { const f = e.target.__film; if (e.intersectionRatio >= .6) f.start(); else f.stop(); }), { threshold: [0, .6] });
     onLoad(() => cardVids.forEach(v => {
       const f = v.__film = film(v); films.push(f);
-      near.observe(v);
       const card = v.closest('.pcard');
+      if (!mouse) near.observe(v);
       if (mouse) { card.addEventListener('mouseenter', f.start); card.addEventListener('mouseleave', f.stop); }
       else view.observe(v);
     }));
@@ -736,52 +738,191 @@
     new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !shown) { shown = true; w.run(); } else if (!e.isIntersecting) { shown = false; w.stop(); } }), { threshold: .5 }).observe(fig);
   });
 
-  // the product page's "how it's made": pinned while the visitor scrolls through it; the scroll drives the film's time
-  // (it has a keyframe every 10 frames, so seeking stays smooth) and lights the step being shown
+  /* the product page's "how it's made": pinned while the visitor scrolls through it; the scroll drives the film.
+     Asking a <video> to jump shows one picture per wheel notch (about 8 a second on an old laptop), so the film is
+     unpacked here instead (WebCodecs): its pictures are decoded a group of ten at a time, a little ahead of where the
+     scroll is going, kept for both directions, and drawn one after the other on a canvas while the film glides to the
+     scroll position. Browsers without WebCodecs move the <video>, with the same glide. */
+  const films_ = new Map();   // address -> the opened file (both themes stay at hand)
+  const openFilm = url => {
+    if (!films_.has(url)) films_.set(url, fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(unpack).catch(e => { films_.delete(url); throw e; }));
+    return films_.get(url);
+  };
+  // a plain MP4 (one H.264 track, no re-ordered pictures: what product_films.py writes) -> where each picture's data is
+  function unpack(buf) {
+    const d = new DataView(buf), u32 = o => d.getUint32(o);
+    const find = (name, a, b) => {
+      for (let o = a; o + 8 <= b;) {
+        let n = u32(o), h = 8;
+        if (n === 1) { n = u32(o + 8) * 4294967296 + u32(o + 12); h = 16; } else if (!n) n = b - o;
+        if (String.fromCharCode(d.getUint8(o + 4), d.getUint8(o + 5), d.getUint8(o + 6), d.getUint8(o + 7)) === name) return [o + h, o + n];
+        o += n;
+      }
+      return null;
+    };
+    const need = (name, r) => { const x = find(name, r[0], r[1]); if (!x) throw new Error('no ' + name); return x; };
+    const stbl = ['moov', 'trak', 'mdia', 'minf', 'stbl'].reduce((r, n) => need(n, r), [0, buf.byteLength]);
+    if (find('ctts', stbl[0], stbl[1])) throw new Error('re-ordered pictures');
+    const e = need('stsd', stbl)[0] + 8, c = need('avcC', [e + 86, e + u32(e)]);
+    const desc = new Uint8Array(buf, c[0], c[1] - c[0]);
+    const sz = need('stsz', stbl)[0], n = u32(sz + 8), same = u32(sz + 4);
+    const size = Array.from({ length: n }, (_, i) => same || u32(sz + 12 + i * 4));
+    const co = need('stco', stbl)[0], sc = need('stsc', stbl)[0], runs = u32(sc + 4), at = [];
+    for (let k = 0, i = 0; k < u32(co + 4); k++) {
+      let r = 0; while (r + 1 < runs && u32(sc + 8 + (r + 1) * 12) <= k + 1) r++;
+      for (let q = u32(sc + 12 + r * 12), o = u32(co + 8 + k * 4); q-- && i < n; i++) { at.push(o); o += size[i]; }
+    }
+    const ss = need('stss', stbl)[0], gops = Array.from({ length: u32(ss + 4) }, (_, i) => u32(ss + 8 + i * 4) - 1);
+    return {
+      n, at, size, gops, data: new Uint8Array(buf),
+      config: { codec: 'avc1.' + [1, 2, 3].map(i => desc[i].toString(16).padStart(2, '0')).join(''), codedWidth: d.getUint16(e + 32), codedHeight: d.getUint16(e + 34), description: desc, optimizeForLatency: true }
+    };
+  }
+  // the unpacked pictures around the film's current place, and the canvas they are drawn on
+  const reel = (cv, ready, failed) => {
+    const g = cv.getContext('2d', { alpha: false }), pics = new Map(), full = new Set();
+    let F = null, dec = null, busy = false, near = 0, dir = 1, copies = false, run = 0;
+    const gop = i => { let k = F.gops.length - 1; while (k && F.gops[k] > i) k--; return k; };
+    const empty = () => { pics.forEach(p => p.close()); pics.clear(); full.clear(); };
+    const stop = () => { run++; busy = false; empty(); if (dec && dec.state !== 'closed') { try { dec.close(); } catch (_) {} } dec = null; };
+    // some phones lend only a few decoded pictures at a time: the first stall switches to copies, a second one gives up
+    const trouble = my => { if (my !== run) return; stop(); if (copies) { F = null; failed(); } else { copies = true; pump(); } };
+    const start = () => {
+      const my = run, put = (i, p) => { if (my !== run) { p.close(); return; } if (pics.has(i)) pics.get(i).close(); pics.set(i, p); ready(); };
+      dec = new VideoDecoder({
+        output: f => { const i = Math.round(f.timestamp / 1000); if (copies) createImageBitmap(f).then(b => { f.close(); put(i, b); }, () => f.close()); else put(i, f); },
+        error: () => trouble(my)
+      });
+      dec.configure(F.config);
+    };
+    const next = () => {
+      const c = gop(near), last = F.gops.length - 1;
+      return [c, c + dir, c + 2 * dir, c - dir, c + 3 * dir].find(k => k >= 0 && k <= last && !full.has(k));
+    };
+    const tidy = () => {
+      const c = gop(near), lo = c - (dir > 0 ? 2 : 4), hi = c + (dir > 0 ? 4 : 2);
+      pics.forEach((p, i) => { const k = gop(i); if (k < lo || k > hi) { p.close(); pics.delete(i); full.delete(k); } });
+    };
+    function pump() {
+      if (busy || !F) return;
+      const k = next(); if (k === undefined) return;
+      const my = run; let guard = 0;
+      busy = true;
+      try {
+        if (!dec) start();
+        const a = F.gops[k], b = k + 1 < F.gops.length ? F.gops[k + 1] : F.n;
+        for (let i = a; i < b; i++) dec.decode(new EncodedVideoChunk({ type: i === a ? 'key' : 'delta', timestamp: i * 1000, data: F.data.subarray(F.at[i], F.at[i] + F.size[i]) }));
+        guard = setTimeout(() => trouble(my), 2500);
+        dec.flush().then(() => { clearTimeout(guard); if (my !== run) return; full.add(k); busy = false; tidy(); pump(); }, () => { clearTimeout(guard); trouble(my); });
+      } catch (_) { clearTimeout(guard); trouble(my); }
+    }
+    return {
+      open(f) { stop(); F = f; cv.width = f.config.codedWidth; cv.height = f.config.codedHeight; },
+      get n() { return F ? F.n : 0; },
+      aim(i, way) { near = i; dir = way; pump(); },
+      // the picture asked for or, while it is being unpacked, the closest one on the way to it
+      reach(from, to) { if (from < 0) return pics.has(to) ? to : -1; for (let j = to, s = Math.sign(from - to); j !== from; j += s) if (pics.has(j)) return j; return from; },
+      draw(i) { g.drawImage(pics.get(i), 0, 0, cv.width, cv.height); },
+      rest: stop
+    };
+  };
+  const canUnpack = async f => {
+    for (const hw of ['prefer-software', 'no-preference']) {
+      const c = Object.assign({}, f.config, { hardwareAcceleration: hw });
+      try { if ((await VideoDecoder.isConfigSupported(c)).supported) { f.config = c; return true; } } catch (_) {}
+    }
+    return false;
+  };
   $$('[data-scrub]').forEach(sec => {
-    if (quiet || !('IntersectionObserver' in window)) return;   // stays a still: the finished product and every step
-    const v = $('.scrub__vid', sec), pin = $('.scrub__pin', sec), bar = $('.scrub__bar', sec), steps = $$('.scrub__steps li', sec);
-    sec.classList.add('is-live');
-    let want = 0, on = false, raf = 0, cur = '', ready = false, cur_i = -1;
+    const v = $('.scrub__vid', sec), pin = $('.scrub__pin', sec), stage = $('.scrub__stage', sec), bar = $('.scrub__bar i', sec);
+    const steps = $$('.scrub__steps li', sec), lines = steps.map(li => $('i', li));
     const src = () => v.dataset.film.replace('{t}', theme());
-    const load = () => {
-      const s = src();
-      if (cur === s) return;
-      cur = s; ready = false;
-      v.classList.remove('is-on');
-      v.preload = 'auto'; v.src = s;
+    let lit = -1;
+    const mark = p => {   // the step on screen, how far along it is, and the bar under the film
+      const i = Math.min(steps.length - 1, Math.floor(p * steps.length));
+      if (i !== lit) { lit = i; steps.forEach((li, k) => li.classList.toggle('is-on', k === i)); }
+      lines.forEach((l, k) => { if (l) l.style.transform = 'scaleX(' + Math.min(1, Math.max(0, p * steps.length - k)).toFixed(3) + ')'; });
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    };
+
+    if (quiet || !('IntersectionObserver' in window)) {   // a still, every step listed, and a button to play the film
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'scrub__play'; b.setAttribute('aria-label', tr('شغّل الفيلم', 'Play the film'));
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+      let t = 0;
+      const follow = () => { mark(Math.min(1, v.currentTime / (v.duration || 6))); if (!v.paused && !v.ended) t = requestAnimationFrame(follow); };
+      b.addEventListener('click', () => { const s = src(); if (v.dataset.cur !== s) { v.dataset.cur = s; v.src = s; } sec.classList.add('is-playing'); play(v); });
+      v.addEventListener('playing', () => { v.classList.add('is-on'); cancelAnimationFrame(t); follow(); });
+      v.addEventListener('ended', () => { mark(1); sec.classList.remove('is-playing'); });
+      new MutationObserver(() => { if (v.dataset.cur && v.dataset.cur !== src()) { v.pause(); v.classList.remove('is-on'); sec.classList.remove('is-playing'); delete v.dataset.cur; } }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+      stage.appendChild(b);
+      return;
+    }
+
+    sec.classList.add('is-live');
+    const HEAD = 76, touch = matchMedia('(pointer: coarse)').matches, GLIDE = touch ? 80 : 150;   // ms: how softly the film follows
+    const cv = document.createElement('canvas'); cv.className = 'scrub__cv'; cv.setAttribute('aria-hidden', 'true');
+    v.after(cv);
+    let R = null, mode = '', url = '', on = false, raf = 0, last = 0, pos = -1, shown = -1, grown = '';
+    const tick = () => { if (on && !raf) raf = requestAnimationFrame(frame); };
+    const place = () => {   // the film starts while the section is still coming up, and ends just before it lets go
+      const top = sec.getBoundingClientRect().top - HEAD, run = sec.offsetHeight - pin.offsetHeight, lead = (innerHeight - HEAD) * .4;
+      const up = Math.min(1, Math.max(0, 1 - top / (innerHeight - HEAD))), s = (.94 + .06 * up * (2 - up)).toFixed(4);
+      if (s !== grown) { grown = s; stage.style.transform = s === '1.0000' ? '' : 'scale(' + s + ')'; }
+      return run > 0 ? Math.min(1, Math.max(0, (lead - top) / (lead + run * .95))) : 0;
+    };
+    function frame(now) {
+      raf = 0;
+      const dt = Math.min(200, last ? now - last : 16), want = place(); last = now;
+      if (pos < 0) pos = want;
+      const way = want >= pos ? 1 : -1;
+      let p = pos + (want - pos) * (1 - Math.exp(-dt / GLIDE));
+      if (Math.abs(want - p) < .0008) p = want;
+      if (Math.abs(want - p) > .3) p = want - way * .3;   // a long jump: glide only the last part
+      if (mode === 'reel') {
+        const end = R.n - 1, to = Math.round(p * end);
+        R.aim(to, way);
+        const j = to === shown ? shown : R.reach(shown, to);
+        if (j !== shown) { R.draw(j); shown = j; cv.classList.add('is-on'); }
+        if (j !== to && shown >= 0 && Math.abs(to - shown) < 40) p = shown / end;   // the film waits for its pictures, it never skips them
+      } else if (mode === 'seek' && !v.seeking) {
+        const t = p * ((v.duration || 6) - .04);
+        if (Math.abs(v.currentTime - t) > .02) { try { v.currentTime = t; } catch (_) {} }
+      }
+      pos = p; mark(p);
+      if (p !== want || (mode === 'reel' && shown !== Math.round(p * (R.n - 1)))) tick(); else last = 0;
+    }
+    const seekInstead = () => {
+      mode = ''; cv.classList.remove('is-on');
+      v.preload = 'auto'; v.src = url;
     };
     v.addEventListener('loadeddata', () => {
-      ready = true;
-      // some mobile browsers only paint a sought frame once the film has played: start it and stop it at once
-      const p = v.play(); if (p && p.then) p.then(() => { v.pause(); seek(); }).catch(() => seek()); else { v.pause(); seek(); }
-      v.classList.add('is-on');
+      // some phones only paint a sought picture once the film has played: start it and stop it at once
+      const go = () => { v.pause(); mode = 'seek'; v.classList.add('is-on'); tick(); };
+      const p = v.play(); if (p && p.then) p.then(go, go); else go();
     });
-    const progress = () => {
-      const r = sec.getBoundingClientRect(), run = sec.offsetHeight - pin.offsetHeight;
-      return run > 0 ? Math.min(1, Math.max(0, -r.top / run)) : 0;
+    v.addEventListener('seeked', tick);
+    const load = async () => {
+      const s = src(); if (s === url) return;
+      url = s;
+      if (!('VideoDecoder' in window) || mode === 'seek') { seekInstead(); return; }
+      try {
+        const f = await openFilm(s);
+        if (s !== url) return;
+        if (!await canUnpack(f)) throw new Error('codec');
+        if (s !== url) return;
+        if (!R) R = reel(cv, tick, seekInstead);
+        R.open(f); shown = -1; mode = 'reel'; tick();
+      } catch (_) { if (s === url) seekInstead(); }
     };
-    const seek = () => {
-      if (!ready || v.seeking) return;
-      const d = v.duration || 6, t = Math.min(d - .04, want * d);
-      if (Math.abs(v.currentTime - t) > .02) { try { v.currentTime = t; } catch (_) {} }
-    };
-    v.addEventListener('seeked', seek);
-    const frame = () => {
-      raf = 0;
-      want = progress();
-      if (bar) bar.style.setProperty('--p', want.toFixed(4));
-      const i = Math.min(steps.length - 1, Math.floor(want * steps.length));
-      if (i !== cur_i) { cur_i = i; steps.forEach((li, k) => li.classList.toggle('is-on', k === i)); }
-      seek();
-    };
-    const tick = () => { if (on && !raf) raf = requestAnimationFrame(frame); };
     addEventListener('scroll', tick, { passive: true });
     addEventListener('resize', tick);
-    new IntersectionObserver(es => { if (es[0].isIntersecting) load(); }, { rootMargin: '900px 0px' }).observe(sec);
+    onLoad(load);
+    new IntersectionObserver(es => { if (es[0].isIntersecting) load(); else if (mode === 'reel') { R.rest(); shown = -1; } }, { rootMargin: '900px 0px' }).observe(sec);
     new IntersectionObserver(es => { on = es[0].isIntersecting; tick(); }).observe(sec);
-    new MutationObserver(() => { if (cur) { cur = ''; load(); } }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-    frame();
+    new MutationObserver(() => { if (url) load(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    sec.__film = { shown: () => (mode === 'reel' ? shown / Math.max(1, R.n - 1) : pos), mode: () => mode };
+    mark(0);
   });
 
   /* ---------- "browse our work": the product's film, then photos of real jobs ---------- */
